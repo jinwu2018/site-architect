@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product Page Planning Output",
+  "description": "Agent 7: 产品页规划输出格式",
+  "type": "object",
+  "required": ["product_page_template", "product_clusters"],
+  "properties": {
+    "product_page_template": {
+      "type": "object",
+      "description": "产品页模板定义",
+      "properties": {
+        "url_pattern": {
+          "type": "string",
+          "description": "URL 模式，如 /products/{category}/{subcategory}/{product-name}"
+        },
+        "required_sections": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "必需的页面区块"
+        },
+        "taxonomy_filters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可用的 Taxonomy 筛选器"
+        }
+      }
+    },
+    "product_clusters": {
+      "type": "array",
+      "description": "产品页列表",
+      "items": {
+        "type": "object",
+        "required": ["cluster_id", "product_type", "url"],
+        "properties": {
+          "cluster_id": {
+            "type": "string"
+          },
+          "product_type": {
+            "type": "string",
+            "description": "产品类型标识"
+          },
+          "product_name": {
+            "type": "string",
+            "description": "产品名称"
+          },
+          "primary_keyword": {
+            "type": "string"
+          },
+          "volume": {
+            "type": "integer"
+          },
+          "taxonomy": {
+            "type": "object",
+            "description": "Taxonomy 属性",
+            "additionalProperties": { "type": "string" }
+          },
+          "parent_category": {
+            "type": "string",
+            "description": "所属分类 slug"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data Overview Output",
+  "description": "Agent 1: 数据概览输出格式",
+  "type": "object",
+  "required": ["total_clusters", "total_keywords", "volume_distribution", "intent_distribution", "confidence_stats"],
+  "properties": {
+    "total_clusters": {
+      "type": "integer",
+      "description": "聚类总数"
+    },
+    "total_keywords": {
+      "type": "integer",
+      "description": "关键词总数"
+    },
+    "volume_distribution": {
+      "type": "object",
+      "properties": {
+        "high": {
+          "type": "object",
+          "properties": {
+            "count": { "type": "integer" },
+            "threshold": { "type": "integer" },
+            "clusters": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "mid": {
+          "type": "object",
+          "properties": {
+            "count": { "type": "integer" },
+            "threshold": { "type": "integer" },
+            "clusters": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "low": {
+          "type": "object",
+          "properties": {
+            "count": { "type": "integer" },
+            "clusters": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "intent_distribution": {
+      "type": "object",
+      "properties": {
+        "transactional": { "type": "number" },
+        "commercial": { "type": "number" },
+        "informational": { "type": "number" }
+      }
+    },
+    "confidence_stats": {
+      "type": "object",
+      "properties": {
+        "high_confidence": { "type": "number", "description": "confidence >= 0.7 的比例" },
+        "needs_review": { "type": "number", "description": "confidence < 0.7 的比例" }
+      }
+    },
+    "percentile_thresholds": {
+      "type": "object",
+      "description": "百分位自适应阈值（可选）",
+      "properties": {
+        "p90": { "type": "integer" },
+        "p50": { "type": "integer" },
+        "p10": { "type": "integer" }
+      }
+    }
+  }
+}

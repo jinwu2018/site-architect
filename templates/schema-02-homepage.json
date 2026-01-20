@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Homepage Analysis Output",
+  "description": "Agent 2: 首页分析输出格式",
+  "type": "object",
+  "required": ["primary_keyword", "secondary_keywords", "semantic_scope", "target_clusters"],
+  "properties": {
+    "primary_keyword": {
+      "type": "string",
+      "description": "首页主关键词"
+    },
+    "secondary_keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "次要关键词列表"
+    },
+    "semantic_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "语义覆盖范围"
+    },
+    "recommended_h1": {
+      "type": "string",
+      "description": "建议的 H1 标题"
+    },
+    "target_clusters": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "关联的聚类 ID"
+    },
+    "total_volume": {
+      "type": "integer",
+      "description": "目标关键词总搜索量"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+# {{PROJECT_NAME}} - 网站架构规划报告
+
+> 生成时间: {{GENERATED_AT}}
+> 数据来源: `{{CLUSTERS_FILE}}`, `{{KEYWORDS_FILE}}`
+
+---
+
+## 📊 数据概览
+
+| 指标 | 数值 |
+|------|------|
+| 总聚类数 | {{TOTAL_CLUSTERS}} |
+| 总关键词数 | {{TOTAL_KEYWORDS}} |
+| 高搜索量聚类 | {{HIGH_VOLUME_COUNT}} (> {{HIGH_VOLUME_THRESHOLD}}) |
+| 中搜索量聚类 | {{MID_VOLUME_COUNT}} ({{MID_VOLUME_THRESHOLD}}-{{HIGH_VOLUME_THRESHOLD}}) |
+| 低搜索量聚类 | {{LOW_VOLUME_COUNT}} (< {{MID_VOLUME_THRESHOLD}}) |
+
+### 意图分布
+
+| 意图类型 | 占比 | 聚类数 |
+|---------|------|--------|
+| Transactional | {{TRANSACTIONAL_PERCENT}}% | {{TRANSACTIONAL_COUNT}} |
+| Commercial | {{COMMERCIAL_PERCENT}}% | {{COMMERCIAL_COUNT}} |
+| Informational | {{INFORMATIONAL_PERCENT}}% | {{INFORMATIONAL_COUNT}} |
+
+---
+
+## 🏠 首页规划
+
+**主关键词**: `{{HOMEPAGE_PRIMARY_KEYWORD}}`
+
+**次要关键词**:
+{{HOMEPAGE_SECONDARY_KEYWORDS_LIST}}
+
+**语义覆盖范围**: {{HOMEPAGE_SEMANTIC_SCOPE}}
+
+---
+
+## 📁 分类页结构
+
+{{CATEGORIES_MARKDOWN}}
+
+---
+
+## 🏷️ Taxonomy 维度
+
+{{TAXONOMY_MARKDOWN}}
+
+---
+
+## 🎯 Landing Pages
+
+{{LANDING_PAGES_MARKDOWN}}
+
+---
+
+## 📝 博客内容规划
+
+### Pillar Pages (支柱页面)
+
+{{PILLAR_PAGES_MARKDOWN}}
+
+### Cluster Articles (聚类文章)
+
+{{CLUSTER_ARTICLES_MARKDOWN}}
+
+---
+
+## 📦 产品页规划
+
+**URL 模式**: `{{PRODUCT_URL_PATTERN}}`
+
+**页面模板包含**:
+{{PRODUCT_TEMPLATE_SECTIONS_LIST}}
+
+**Taxonomy 筛选器**: {{PRODUCT_TAXONOMY_FILTERS}}
+
+### 产品页列表
+
+{{PRODUCT_PAGES_MARKDOWN}}
+
+---
+
+## ⚠️ 待审查项目
+
+以下项目置信度较低，需要人工决策：
+
+{{REVIEW_QUEUE_MARKDOWN}}
+
+---
+
+## 📈 规划统计
+
+| 页面类型 | 数量 |
+|---------|------|
+| 首页 | 1 |
+| 分类页 | {{CATEGORY_COUNT}} |
+| Landing Pages | {{LANDING_PAGE_COUNT}} |
+| 博客文章 | {{BLOG_ARTICLE_COUNT}} |
+| 产品页 | {{PRODUCT_PAGE_COUNT}} |
+| **总计** | **{{TOTAL_PAGES}}** |
+
+待审查: {{REVIEW_COUNT}} 项
+
+---
+
+## 🔗 相关文件
+
+- 完整架构定义: `architecture.yaml`
+- 中间数据: `01-data-overview.json` ~ `08-review-queue.json`
+
+---
+
+*本报告由 site-architect skill 自动生成*

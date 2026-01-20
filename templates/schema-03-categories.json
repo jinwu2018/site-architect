@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Category Planning Output",
+  "description": "Agent 3: 分类页规划输出格式",
+  "type": "object",
+  "required": ["categories"],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "slug", "level", "target_cluster", "primary_keyword"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "分类名称"
+          },
+          "slug": {
+            "type": "string",
+            "description": "URL slug"
+          },
+          "level": {
+            "type": "integer",
+            "description": "分类层级 (1=一级, 2=二级...)"
+          },
+          "parent_slug": {
+            "type": "string",
+            "description": "父分类 slug（一级分类为空）"
+          },
+          "target_cluster": {
+            "type": "string",
+            "description": "目标聚类 ID"
+          },
+          "primary_keyword": {
+            "type": "string",
+            "description": "主关键词"
+          },
+          "volume": {
+            "type": "integer",
+            "description": "搜索量"
+          },
+          "subcategories": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "子分类类型 (by-material, by-size 等)"
+          },
+          "url": {
+            "type": "string",
+            "description": "完整 URL 路径"
+          }
+        }
+      }
+    },
+    "hierarchy_depth": {
+      "type": "integer",
+      "description": "分类层级深度"
+    }
+  }
+}

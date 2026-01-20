@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blog Planning Output",
+  "description": "Agent 6: 博客规划输出格式",
+  "type": "object",
+  "required": ["pillar_pages", "cluster_articles"],
+  "properties": {
+    "pillar_pages": {
+      "type": "array",
+      "description": "支柱页面（Pillar Pages）",
+      "items": {
+        "type": "object",
+        "required": ["title", "cluster_id", "content_type"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "文章标题"
+          },
+          "cluster_id": {
+            "type": "string",
+            "description": "目标聚类 ID"
+          },
+          "primary_keyword": {
+            "type": "string"
+          },
+          "supporting_clusters": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "支撑文章的聚类 ID"
+          },
+          "content_type": {
+            "type": "string",
+            "enum": ["ultimate_guide", "comprehensive_guide", "resource_hub"],
+            "description": "内容类型"
+          },
+          "word_count_target": {
+            "type": "integer",
+            "description": "目标字数"
+          },
+          "url": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "mid", "low"]
+          }
+        }
+      }
+    },
+    "cluster_articles": {
+      "type": "array",
+      "description": "聚类文章（Cluster Articles）",
+      "items": {
+        "type": "object",
+        "required": ["title", "cluster_id", "content_type"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "cluster_id": {
+            "type": "string"
+          },
+          "primary_keyword": {
+            "type": "string"
+          },
+          "parent_pillar": {
+            "type": "string",
+            "description": "所属支柱页面标题"
+          },
+          "content_type": {
+            "type": "string",
+            "enum": ["how_to", "comparison", "list", "definition", "case_study", "faq", "tutorial"],
+            "description": "内容类型"
+          },
+          "word_count_target": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "mid", "low"]
+          }
+        }
+      }
+    },
+    "content_calendar_suggestion": {
+      "type": "object",
+      "description": "内容日历建议",
+      "properties": {
+        "phase1_articles": { "type": "array", "items": { "type": "string" } },
+        "phase2_articles": { "type": "array", "items": { "type": "string" } },
+        "phase3_articles": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

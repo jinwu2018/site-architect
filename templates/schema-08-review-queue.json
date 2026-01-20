@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Review Queue Output",
+  "description": "Agent 8: 审查队列输出格式",
+  "type": "object",
+  "required": ["needs_review"],
+  "properties": {
+    "needs_review": {
+      "type": "array",
+      "description": "需要人工审查的项目",
+      "items": {
+        "type": "object",
+        "required": ["cluster_id", "keywords", "confidence", "issue"],
+        "properties": {
+          "cluster_id": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "聚类中的关键词样本"
+          },
+          "volume": {
+            "type": "integer"
+          },
+          "confidence": {
+            "type": "number",
+            "description": "置信度分数"
+          },
+          "issue": {
+            "type": "string",
+            "enum": ["intent_ambiguous", "low_confidence", "mixed_intent", "no_serp_data", "outlier"],
+            "description": "问题类型"
+          },
+          "suggestion": {
+            "type": "string",
+            "description": "建议说明"
+          },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "可选的处理方式"
+          },
+          "decision": {
+            "type": "string",
+            "description": "人工决策结果（填写后）"
+          }
+        }
+      }
+    },
+    "auto_skipped": {
+      "type": "array",
+      "description": "自动跳过的项目",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cluster_id": { "type": "string" },
+          "reason": {
+            "type": "string",
+            "enum": ["volume_too_low", "duplicate", "irrelevant", "spam"]
+          },
+          "volume": { "type": "integer" }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "total_reviewed": { "type": "integer" },
+        "auto_skipped_count": { "type": "integer" },
+        "pending_decision": { "type": "integer" }
+      }
+    }
+  }
+}

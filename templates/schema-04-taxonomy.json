@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Taxonomy Discovery Output",
+  "description": "Agent 4: Taxonomy 发现输出格式",
+  "type": "object",
+  "required": ["dimensions"],
+  "properties": {
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "values", "clusters"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["by-material", "by-size", "by-color", "by-specification", "by-thickness", "by-length", "by-application", "by-standard", "by-pressure", "by-temperature", "by-brand", "other"],
+            "description": "Taxonomy 类型"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "values": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "属性值列表"
+          },
+          "clusters": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "关联的聚类 ID"
+          },
+          "page_pattern": {
+            "type": "string",
+            "description": "URL 模式"
+          },
+          "filter_applicable": {
+            "type": "boolean",
+            "description": "是否适合作为筛选器"
+          }
+        }
+      }
+    },
+    "cross_taxonomy_patterns": {
+      "type": "array",
+      "description": "跨 Taxonomy 组合模式",
+      "items": {
+        "type": "object",
+        "properties": {
+          "combination": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "example": { "type": "string" },
+          "cluster_id": { "type": "string" }
+        }
+      }
+    }
+  }
+}

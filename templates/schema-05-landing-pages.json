@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Landing Page Planning Output",
+  "description": "Agent 5: Landing Page 规划输出格式",
+  "type": "object",
+  "required": ["landing_pages"],
+  "properties": {
+    "landing_pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "title", "target_cluster", "primary_keyword", "url_pattern"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["solution", "comparison", "pricing", "industry", "use_case", "feature"],
+            "description": "Landing Page 类型"
+          },
+          "title": {
+            "type": "string",
+            "description": "页面标题"
+          },
+          "target_cluster": {
+            "type": "string",
+            "description": "目标聚类 ID"
+          },
+          "primary_keyword": {
+            "type": "string",
+            "description": "主关键词"
+          },
+          "secondary_keywords": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "volume": {
+            "type": "integer",
+            "description": "搜索量"
+          },
+          "cta_type": {
+            "type": "string",
+            "enum": ["quote_request", "consultation", "demo", "download", "contact", "signup"],
+            "description": "CTA 类型"
+          },
+          "url_pattern": {
+            "type": "string",
+            "description": "URL 路径"
+          },
+          "serp_signals": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "SERP 特征信号"
+          }
+        }
+      }
+    }
+  }
+}
